@@ -197,12 +197,12 @@ PAGE_HEAD = """<!doctype html>
 </head>
 <body class="{body_class}">
 <header class="nav">
-  <a href="{base}index.html" class="brand">
+  <a href="{base}accueil.html" class="brand">
     <span class="brand-title">FO ICO</span>
     <span class="brand-sub">Base documentaire</span>
   </a>
   <nav>
-    <a href="{base}index.html" class="{nav_home}">Accueil</a>
+    <a href="{base}accueil.html" class="{nav_home}">Accueil</a>
     <a href="{base}accords.html" class="{nav_accords}">Accords</a>
     <a href="{base}resumes.html" class="{nav_resumes}">Résumés</a>
     <a href="{base}depliants.html" class="{nav_depliants}">Dépliants</a>
@@ -230,7 +230,7 @@ PAGE_FOOT = """
 
 def nav_classes(active):
     keys = ["nav_home", "nav_accords", "nav_resumes", "nav_depliants"]
-    names = ["index.html", "accords.html", "resumes.html", "depliants.html"]
+    names = ["accueil.html", "accords.html", "resumes.html", "depliants.html"]
     return {k: ("active" if n == active else "") for k, n in zip(keys, names)}
 
 
@@ -1007,7 +1007,7 @@ def build_situation_ccn_justificatifs(cat):
 
 
 def build_index(cat, out_dir):
-    html = page_head("Accueil", "index.html", body_class="home")
+    html = page_head("Accueil", "accueil.html", body_class="home")
     html += """
 <section class="hero">
   <div class="hero-top">
@@ -1101,7 +1101,7 @@ situationForm.addEventListener('submit', (e) => {
 </script>
 """
     html += page_foot(stamp=True)
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "accueil.html"), "w", encoding="utf-8") as f:
         f.write(html.replace(SEARCH_MARK, SEARCH_JS))
 
 
@@ -1110,7 +1110,7 @@ def build_situation_page(cat, out_dir):
     formulaire que l'accueil (pré-rempli depuis l'URL si on y arrive via l'accueil)
     pour que le salarié puisse relancer la recherche avec d'autres critères sans
     revenir en arrière."""
-    html = page_head("Ma situation", "index.html")
+    html = page_head("Ma situation", "accueil.html")
     html += """
 <section class="page-header">
   <img src="assets/logo.png" alt="Logo FO ICO" class="page-logo">
@@ -2685,6 +2685,7 @@ def main():
     copy_site_pdfs(cat, OUT_DIR)
 
     build_index(cat, OUT_DIR)
+    shutil.copy(os.path.join(ROOT, "index_ferme.html"), os.path.join(OUT_DIR, "index.html"))  # page d'entrée : site réservé aux adhérents
     build_situation_page(cat, OUT_DIR)
     acc_docs, acc_passages = build_accords_search_data(cat)
     build_accords(cat, OUT_DIR, acc_docs, acc_passages)

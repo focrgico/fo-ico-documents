@@ -1,579 +1,68 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil — FO ICO</title>
-<link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=6d556b710f">
+<title>foico.fr | Site réservé aux adhérents</title>
+<style>
+  :root { --marine:#14203A; --rouge:#C1121F; --or:#B08D57; --gris:#5B6578; --fond:#F4F6F9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--marine); font-family:Calibri,Carlito,Arial,Helvetica,sans-serif; font-size:18px; line-height:1.55; }
+  header { background:var(--marine); text-align:center; padding:28px 16px 24px; border-bottom:4px solid var(--rouge); }
+  header img { max-width:220px; height:auto; display:block; margin:0 auto; }
+  main { max-width:760px; margin:0 auto; padding:36px 20px 20px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 6px; }
+  .filet { width:64px; height:4px; background:var(--rouge); margin:0 0 24px; }
+  p { margin:0 0 16px; }
+  .encadre { background:#fff; border:1px solid #DDE2EA; border-left:4px solid var(--marine); padding:18px 22px; margin:26px 0; }
+  .encadre h2 { font-size:20px; margin:0 0 8px; }
+  .encadre p:last-child { margin-bottom:0; }
+  .bouton { display:inline-block; background:var(--rouge); color:#fff; text-decoration:none; font-weight:bold; padding:12px 26px; border-radius:4px; margin-top:6px; }
+  .bouton:hover { background:#9d0e19; }
+  a { color:var(--marine); }
+  footer { background:var(--marine); color:#8FA0BA; text-align:center; font-size:14px; line-height:1.6; padding:22px 16px 26px; margin-top:30px; }
+  footer strong { color:#fff; font-size:17px; }
+  footer .slogan { color:#FF6B6B; font-weight:bold; }
+  footer a { color:#8FA0BA; }
+</style>
 </head>
-<body class="home">
-<header class="nav">
-  <a href="index.html" class="brand">
-    <span class="brand-title">FO ICO</span>
-    <span class="brand-sub">Base documentaire</span>
-  </a>
-  <nav>
-    <a href="index.html" class="active">Accueil</a>
-    <a href="accords.html" class="">Accords</a>
-    <a href="resumes.html" class="">Résumés</a>
-    <a href="depliants.html" class="">Dépliants</a>
-  </nav>
+<body>
+
+<header>
+  <img src="assets/logo.png" alt="FO ICO : Ensemble ! Vos droits, notre priorité">
 </header>
 
-<section class="hero">
-  <div class="hero-top">
-    <div class="hero-logo-wrap">
-      <img src="assets/logo.png" alt="Logo FO ICO" class="hero-logo">
-    </div>
-    <div class="hero-text">
-      <div class="eyebrow">Base documentaire FO ICO</div>
-      <h1>Vos droits, à portée de main</h1>
-      <p class="hero-sub">Vous y trouverez :<br>Accords ICO, DUE et NAO, résumés en langage clair et dépliants imprimables.<br>La CCN à jour, le règlement intérieur de l'ICO, prévoyance et mutuelle.</p>
-      <div class="search-bar">
-        <input type="text" id="site-search" placeholder="Un mot, ou « je suis IDE »" onkeydown="if(event.key==='Enter'){event.preventDefault();goSearch();}">
-        <button type="button" onclick="goSearch()">Rechercher</button>
-      </div>
-    </div>
-    <script>
-      const metiersData = [{"libelle": "Infirmier D.E.", "synonymes": ["IDE", "infirmier", "infirmière", "infirmier diplômé d'État", "Infirmier D.E."], "profession": ["ide"], "statut": "non-cadre"}, {"libelle": "Infirmier D.E. spécialisé", "synonymes": ["IDE", "infirmier", "infirmière", "infirmier diplômé d'État", "IDE spécialisé", "Infirmier D.E. spécialisé"], "profession": ["ide"], "statut": "non-cadre"}, {"libelle": "Infirmier de bloc opératoire D.E.", "synonymes": ["IBODE", "IBO", "infirmier de bloc", "infirmière de bloc", "infirmier de bloc opératoire", "infirmier de bloc opératoire diplômé d'État", "Infirmier de bloc opératoire D.E."], "profession": ["ibode"], "statut": "non-cadre"}, {"libelle": "Infirmier anesthésiste D.E.", "synonymes": ["IADE", "infirmier anesthésiste", "infirmier anesthésiste diplômé d'État", "Infirmier anesthésiste D.E."], "profession": ["iade"], "statut": "non-cadre"}, {"libelle": "Infirmier en pratique avancée", "synonymes": ["IPA", "infirmier en pratique avancée"], "profession": [], "statut": "non-cadre"}, {"libelle": "Aide-soignant", "synonymes": ["AS", "aide soignante", "aide soignant", "Aide-soignant"], "profession": ["as"], "statut": "non-cadre"}, {"libelle": "Aide-soignant spécialisé", "synonymes": ["AS", "aide soignante", "aide soignant", "AS spécialisé", "Aide-soignant spécialisé"], "profession": ["as"], "statut": "non-cadre"}, {"libelle": "Manipulateur d'électroradiologie médicale", "synonymes": ["MER", "MERM", "manipulateur radio", "manip radio", "manipulateur", "manipulatrice", "Manipulateur d'électroradiologie médicale"], "profession": ["mer"], "statut": "non-cadre"}, {"libelle": "Manipulateur d'électroradiologie médicale spécialisé", "synonymes": ["MER", "MERM", "manipulateur radio", "manip radio", "manipulateur", "manipulatrice", "MER spécialisé", "Manipulateur d'électroradiologie médicale spécialisé"], "profession": ["mer"], "statut": "non-cadre"}, {"libelle": "Masseur-kinésithérapeute", "synonymes": ["kiné", "kinésithérapeute", "masseur kinésithérapeute", "Masseur-kinésithérapeute"], "profession": ["kine"], "statut": "non-cadre"}, {"libelle": "Diététicien", "synonymes": ["diététicienne", "diét", "Diététicien"], "profession": ["dieteticien"], "statut": "non-cadre"}, {"libelle": "Préparateur qualifié en pharmacie", "synonymes": ["préparatrice en pharmacie", "PPH", "préparateur en pharmacie hospitalière", "pharmacie", "Préparateur qualifié en pharmacie"], "profession": ["preparateur-pharmacie"], "statut": "non-cadre"}, {"libelle": "Préparateur en pharmacie confirmé", "synonymes": ["préparatrice en pharmacie", "PPH", "pharmacie", "Préparateur en pharmacie confirmé"], "profession": ["preparateur-pharmacie"], "statut": "non-cadre"}, {"libelle": "Préparateur en pharmacie spécialisé", "synonymes": ["préparatrice en pharmacie", "PPH", "pharmacie", "Préparateur en pharmacie spécialisé"], "profession": ["preparateur-pharmacie"], "statut": "non-cadre"}, {"libelle": "Assistant social", "synonymes": ["assistante sociale", "service social", "AS", "Assistant social"], "profession": ["assistant-social"], "statut": "non-cadre"}, {"libelle": "Enseignant en activité physique adaptée", "synonymes": ["APA", "EAPA", "enseignant APA", "activité physique adaptée", "Enseignant en activité physique adaptée"], "profession": ["enseignant-apa"], "statut": "non-cadre"}, {"libelle": "Technicien de laboratoire", "synonymes": ["technicien labo", "technicienne de laboratoire", "laborantin", "anapath", "ACP", "TL", "Technicien de laboratoire"], "profession": ["technicien-labo"], "statut": "non-cadre"}, {"libelle": "Technicien de laboratoire confirmé", "synonymes": ["technicien labo confirmé", "Technicien de laboratoire confirmé"], "profession": ["technicien-labo"], "statut": "non-cadre"}, {"libelle": "Technicien de laboratoire spécialisé", "synonymes": ["technicien labo spécialisé", "Technicien de laboratoire spécialisé"], "profession": ["technicien-labo"], "statut": "non-cadre"}, {"libelle": "Technicien de recherche clinique", "synonymes": ["TRC", "technicien recherche clinique", "Technicien de recherche clinique"], "profession": [], "statut": "non-cadre"}, {"libelle": "Attaché de recherche clinique", "synonymes": ["ARC", "attaché de recherche", "Attaché de recherche clinique"], "profession": [], "statut": "non-cadre"}, {"libelle": "Attaché de recherche clinique spécialisé", "synonymes": ["ARC spécialisé", "Attaché de recherche clinique spécialisé"], "profession": [], "statut": "non-cadre"}, {"libelle": "Technicien de maintenance", "synonymes": ["maintenance", "technicien maintenance", "technique", "Technicien de maintenance"], "profession": [], "statut": "non-cadre"}, {"libelle": "Technicien", "synonymes": ["technicien", "technicienne"], "profession": [], "statut": "non-cadre"}, {"libelle": "Technicien qualifié", "synonymes": ["technicien qualifié"], "profession": [], "statut": "non-cadre"}, {"libelle": "Technicien hautement qualifié", "synonymes": ["technicien hautement qualifié"], "profession": [], "statut": "non-cadre"}, {"libelle": "Coordonnateur technique", "synonymes": ["coordinateur technique", "Coordonnateur technique"], "profession": [], "statut": "non-cadre"}, {"libelle": "Chef d'équipe", "synonymes": ["chef d'équipe"], "profession": [], "statut": "non-cadre"}, {"libelle": "Physicien médical", "synonymes": ["physicien", "physicienne médicale", "physique médicale", "radiophysicien", "Physicien médical"], "profession": ["physicien-medical"], "statut": "cadre"}, {"libelle": "Employé administratif", "synonymes": ["administratif", "employé administratif"], "profession": [], "statut": "non-cadre"}, {"libelle": "Employé administratif qualifié", "synonymes": ["administratif qualifié", "Employé administratif qualifié"], "profession": [], "statut": "non-cadre"}, {"libelle": "Technicien administratif", "synonymes": ["technicien administratif"], "profession": [], "statut": "non-cadre"}, {"libelle": "Secrétaire", "synonymes": ["secrétaire", "secrétaire administrative", "secrétariat médical"], "profession": ["secretaire"], "statut": "non-cadre"}, {"libelle": "Assistant médical", "synonymes": ["AM", "assistante médicale", "assistant médical"], "profession": ["assistant-medical"], "statut": "non-cadre"}, {"libelle": "Assistant médical spécialisé", "synonymes": ["AM spécialisé", "Assistant médical spécialisé"], "profession": ["assistant-medical"], "statut": "non-cadre"}, {"libelle": "Assistant de gestion", "synonymes": ["assistante de gestion", "gestionnaire", "Assistant de gestion"], "profession": [], "statut": "non-cadre"}, {"libelle": "Agent d'accueil / Standardiste", "synonymes": ["accueil", "hôtesse d'accueil", "standard", "Agent d'accueil / Standardiste"], "profession": [], "statut": "non-cadre"}, {"libelle": "Agent de service", "synonymes": ["ASH", "agent de service hospitalier", "aide service hospitalier", "agent hospitalier", "agent d'entretien", "Agent de service"], "profession": ["ash"], "statut": "non-cadre"}, {"libelle": "Agent de service qualifié", "synonymes": ["ASHQ", "agent de service hospitalier qualifié", "Agent de service qualifié"], "profession": ["ash"], "statut": "non-cadre"}, {"libelle": "Brancardier", "synonymes": ["brancardière", "brancardage", "Brancardier"], "profession": ["brancardier"], "statut": "non-cadre"}, {"libelle": "Ouvrier spécialisé", "synonymes": ["ouvrier", "agent technique", "Ouvrier spécialisé"], "profession": [], "statut": "non-cadre"}, {"libelle": "Ouvrier qualifié", "synonymes": ["ouvrier qualifié", "agent technique"], "profession": [], "statut": "non-cadre"}, {"libelle": "Ouvrier hautement qualifié", "synonymes": ["ouvrier hautement qualifié"], "profession": [], "statut": "non-cadre"}, {"libelle": "Personnel du service informatique", "synonymes": ["informatique", "informaticien", "DSI", "Personnel du service informatique"], "profession": [], "statut": ""}, {"libelle": "Personnel du service technique", "synonymes": ["service technique", "Personnel du service technique"], "profession": [], "statut": "non-cadre"}, {"libelle": "Cadre 1", "synonymes": ["cadre 1", "cadre", "cadre de santé", "cadre soignant", "cadre administratif"], "profession": [], "statut": "cadre"}, {"libelle": "Cadre 2", "synonymes": ["cadre 2", "cadre", "cadre de santé", "cadre soignant", "cadre administratif"], "profession": [], "statut": "cadre"}, {"libelle": "Cadre 3", "synonymes": ["cadre 3", "cadre", "cadre de santé", "cadre soignant", "cadre administratif"], "profession": [], "statut": "cadre"}, {"libelle": "Cadre supérieur 1", "synonymes": ["cadre supérieur 1", "cadre supérieur"], "profession": [], "statut": "cadre"}, {"libelle": "Cadre supérieur 2", "synonymes": ["cadre supérieur 2", "cadre supérieur"], "profession": [], "statut": "cadre"}, {"libelle": "Cadre supérieur 3", "synonymes": ["cadre supérieur 3", "cadre supérieur"], "profession": [], "statut": "cadre"}, {"libelle": "Consultant des CLCC", "synonymes": ["consultant", "Consultant des CLCC"], "profession": [], "statut": "praticien"}, {"libelle": "Assistant spécialiste des CLCC", "synonymes": ["assistant spécialiste", "Assistant spécialiste des CLCC"], "profession": [], "statut": "praticien"}, {"libelle": "Praticien des CLCC", "synonymes": ["praticien", "médecin", "pharmacien", "odontologiste", "Praticien des CLCC"], "profession": [], "statut": "praticien"}, {"libelle": "Praticien spécialiste des CLCC", "synonymes": ["praticien spécialiste", "médecin spécialiste", "oncologue", "radiothérapeute", "chirurgien", "Praticien spécialiste des CLCC"], "profession": [], "statut": "praticien"}];
+<main>
+  <h1>foico.fr devient un espace réservé aux adhérents FO</h1>
+  <div class="filet"></div>
 
-function mNorm(s) {
-  return String(s).toLowerCase().replace(/[’‘`]/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-// Racine très simple : ignore pluriel et féminin (infirmières = infirmier, soignante = soignant).
-function mStem(w) {
-  if (w.length <= 3) return w;
-  w = w.replace(/trices?$/, 'teur').replace(/ieres?$/, 'ier').replace(/euses?$/, 'eur')
-       .replace(/ives?$/, 'if').replace(/iennes?$/, 'ien');
-  if (w.length > 4) w = w.replace(/[sx]$/, '');
-  if (w.length > 4) w = w.replace(/e$/, '');
-  return w;
-}
-function mTokens(s) {
-  return mNorm(s).split(/[^a-z0-9]+/).filter(Boolean).map(mStem);
-}
-function mCleanQuery(s) {
-  let n = mNorm(s).replace(/^\s*(bonjour|salut)\s+/, '');
-  n = n.replace(/^\s*(moi\s+)?(je suis|j'suis|je travaille (comme|en tant que|au poste de|en)|en tant que|mon metier( est)?|metier|poste de|profession)\s+/, '');
-  let toks = n.split(/[^a-z0-9]+/).filter(Boolean);
-  while (toks.length > 1 && ['un', 'une', 'le', 'la', 'les', 'l', 'ma', 'mon'].includes(toks[0])) toks.shift();
-  return toks.map(mStem);
-}
-function containsSeq(hay, needle) {
-  if (!needle.length) return false;
-  for (let i = 0; i + needle.length <= hay.length; i++) {
-    let ok = true;
-    for (let j = 0; j < needle.length; j++) { if (hay[i + j] !== needle[j]) { ok = false; break; } }
-    if (ok) return true;
-  }
-  return false;
-}
-// Retourne {texte, rows, tags:Set, statut}. Garde les métiers dont le synonyme reconnu
-// est le plus long : « cadre supérieur 2 » ne renvoie pas aux cadres 1 à 3.
-function matchMetiers(text) {
-  const res = { texte: (text || '').trim(), rows: [], tags: new Set(), statut: '' };
-  if (!res.texte) return res;
-  const q = mCleanQuery(res.texte);
-  if (!q.length) return res;
-  let best = 0; const scored = [];
-  metiersData.forEach(m => {
-    let b = 0;
-    m.synonymes.forEach(s => {
-      const st = mTokens(s);
-      if (st.length && containsSeq(q, st)) b = Math.max(b, st.join('').length);
-    });
-    if (b > 0) { scored.push([m, b]); best = Math.max(best, b); }
-  });
-  res.rows = scored.filter(x => x[1] === best).map(x => x[0]);
-  res.rows.forEach(m => (m.profession || []).forEach(p => res.tags.add(p)));
-  const statuts = [...new Set(res.rows.map(m => m.statut))];
-  res.statut = statuts.length === 1 ? statuts[0] : '';
-  return res;
-}
-function escHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function renderMetierNote(m) {
-  if (!m.texte) return '';
-  if (m.rows.length === 0) {
-    return '<p class="note">Métier non reconnu : « ' + escHtml(m.texte) + ' ». Essayez l\'intitulé ou le sigle (IDE, aide-soignant, brancardier, cadre, praticien…). Les résultats ci-dessous ne tiennent pas compte du métier.</p>';
-  }
-  const noms = m.rows.map(r => r.libelle);
-  let h = '<p class="note">Métier reconnu : ' + noms.map(escHtml).join(' · ') + '.';
-  if (noms.length > 1) h += ' Plusieurs intitulés correspondent à votre saisie : les résultats couvrent tous ces métiers.';
-  h += ' Si ce n\'est pas le vôtre, précisez la saisie.</p>';
-  return h;
-}
-function renderCcnMetierBlock(m) {
-  if (!m.rows.length) return '';
-  let html = '<h3>Votre emploi dans la CCN</h3><div class="situation-list">';
-  m.rows.forEach(r => {
-    let c;
-    if (r.position) c = r.libelle + ' : position ' + r.position + ', groupe ' + r.groupe;
-    else if (r.cotation) c = r.libelle + ' : cotation ' + r.cotation;
-    else c = r.libelle + ' : emploi absent de la classification des emplois de la CCN';
-    html += '<span class="situation-item situation-item-static">' + escHtml(c) + '</span>';
-  });
-  html += '</div>';
-  const vus = new Set(); const avs = [];
-  m.rows.forEach(r => (r.avenants || []).forEach(a => { if (!vus.has(a.t)) { vus.add(a.t); avs.push(a); } }));
-  if (avs.length) {
-    html += '<h3>Avenants et articles de la CCN qui visent ce métier</h3><div class="situation-list">' +
-      avs.map(a => '<a class="situation-item" href="ccn-texte.html#p' + a.p + '">' + escHtml(a.t) + ' →</a>').join('') + '</div>' +
-      '<p class="note">Relevé à partir des titres des avenants et de l\'article A-4.1.2.3 de la CCN : la liste peut être incomplète. Les avenants généraux sur la classification et la rémunération concernent tous les métiers non praticiens.</p>';
-  }
-  return html;
-}
+  <p>Ce site a été ouvert à tous les salariés de l'ICO pour mettre à leur portée les accords, la convention collective, des résumés en langage clair et des dépliants.</p>
 
-function metierRedirect(v) {
-  if (!/^\s*(bonjour\s+|salut\s+)?(moi\s+)?(je suis|j'suis|je travaille|en tant que|mon metier)/.test(mNorm(v))) return false;
-  if (!matchMetiers(v).rows.length) return false;
-  location.href = 'situation.html?metier=' + encodeURIComponent(v);
-  return true;
-}
+  <p>Les moyens d'une organisation syndicale (ses élus, ses heures de délégation, son financement, son poids dans les négociations) dépendent des voix qu'elle recueille aux élections professionnelles. Les résultats du premier tour de novembre 2026 ont des conséquences sur ces moyens. Nous avons donc choisi de recentrer notre action sur l'essentiel : celles et ceux qui nous soutiennent par leur adhésion. Le site leur est désormais réservé.</p>
 
-    </script>
-    <script>
-      function goSearch() {
-        const v = document.getElementById('site-search').value.trim();
-        if (!v) return;
-        if (metierRedirect(v)) return;
-        location.href = 'accords.html?q=' + encodeURIComponent(v);
-      }
-      function norm(s) {
-        return s.toLowerCase().replace(/[’‘`]/g, "'").normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      }
-    </script>
-    <script>// Moteur de recherche commun (accords, résumés, dépliants, CCN).
-// - petits mots ignorés, pluriels tolérés, apostrophes normalisées
-// - synonymes et sigles (liste fermée, vérifiée sur le texte des accords)
-// - correction des fautes de frappe (uniquement vers des mots présents dans les textes de la page)
-// - liste de mots clés cliquables + suggestions à la saisie
-// Un « mot » de requête est une chaîne « a|b|c » : le passage est retenu s'il contient l'une des variantes.
-const STOP = new Set(['de','du','des','la','le','les','un','une','au','aux','a','et','ou','en','dans','par','pour','sur','sous','avec','sans','ce','ces','cet','cette','se','sa','son','ses','leur','leurs','que','qui','quoi','est','sont','il','elle','ils','elles','ne','pas','ni','mais','donc','car','y','l','d','s','n','c','j','qu','m','t','combien','comment','quel','quelle','quels','quelles','puis','peux','peut','dois','doit','faut','quand','je','tu','nous','vous','mon','ma','mes','ton','ta']);
-
-// Groupes de synonymes (dans les deux sens).
-const SYN_GROUPS = [
-  ['salaire', 'remuneration'],
-  ['heures supplementaires', 'heures sup'],
-  ['teletravail', 'travail a domicile', 'travail a distance'],
-  ['nuit', 'nocturne'],
-  ['mutuelle', 'complementaire sante', 'frais de sante'],
-  ['arret maladie', 'arret de travail'],
-  ['grossesse', 'enceinte', 'maternite'],
-  ['restauration', 'repas', 'cantine'],
-  ['preavis', 'delai de prevenance'],
-  ['licenciement', 'rupture du contrat'],
-  ['demission', 'depart volontaire'],
-  ['dreets', 'direccte'],
-  ['percol', 'epargne retraite'],
-  ['temps partiel', 'mi temps'],
-  ['fin de carriere', 'senior']
-];
-// Sens unique : ce que l'on tape -> ce qu'on cherche en plus.
-const SYN_ONE_WAY = {
-  'paie': ['salaire', 'remuneration'],
-  'paye': ['salaire', 'remuneration'],
-  'tele travail': ['teletravail'],
-  'hs': ['heures supplementaires'],
-  'cet': ['compte epargne temps'],
-  'att': ['amenagement du temps de travail'],
-  'vap': ['validation des acquis professionnels'],
-  'cse': ['comite social et economique'],
-  'cssct': ['commission sante securite et conditions de travail'],
-  'lrar': ['lettre recommandee'],
-  'rtt': ['reduction du temps de travail'],
-  'pee': ["plan d'epargne d'entreprise"],
-  'rqth': ['handicap'],
-  'velo': ['forfait mobilite'],
-  'covoiturage': ['forfait mobilite'],
-  'comite social et economique': ['cse'],
-  'reduction du temps de travail': ['rtt'],
-  "plan d'epargne d'entreprise": ['pee'],
-  'validation des acquis professionnels': ['vap'],
-  'compte epargne temps': ['cet']
-};
-const SYN = {};
-SYN_GROUPS.forEach(g => g.forEach(t => { SYN[t] = (SYN[t] || []).concat(g.filter(x => x !== t)); }));
-Object.keys(SYN_ONE_WAY).forEach(k => { SYN[k] = (SYN[k] || []).concat(SYN_ONE_WAY[k]); });
-const PHRASE_KEYS = Object.keys(SYN).filter(k => k.indexOf(' ') !== -1 || k.indexOf("'") !== -1).sort((a, b) => b.length - a.length);
-
-// ---- Vocabulaire (pour la correction des fautes de frappe) ----
-let vocabSource = null;
-let VOCAB = null;
-function setVocabSource(fn) { vocabSource = fn; VOCAB = null; }
-function getVocab() {
-  if (VOCAB) return VOCAB;
-  VOCAB = new Map();
-  const texts = vocabSource ? vocabSource() : [];
-  texts.forEach(t => {
-    (t.match(/[a-z0-9]{4,}/g) || []).forEach(w => VOCAB.set(w, (VOCAB.get(w) || 0) + 1));
-  });
-  VOCAB_SORTED = Array.from(VOCAB.keys()).sort();
-  return VOCAB;
-}
-let VOCAB_SORTED = [];
-function vocabHasPrefix(w) {
-  getVocab();
-  let lo = 0, hi = VOCAB_SORTED.length;
-  while (lo < hi) { const m = (lo + hi) >> 1; if (VOCAB_SORTED[m] < w) lo = m + 1; else hi = m; }
-  return lo < VOCAB_SORTED.length && VOCAB_SORTED[lo].startsWith(w);
-}
-// Distance de Damerau-Levenshtein (avec transposition), plafonnée.
-function editDist(a, b, max) {
-  const la = a.length, lb = b.length;
-  if (Math.abs(la - lb) > max) return max + 1;
-  let prev2 = null, prev = [];
-  for (let j = 0; j <= lb; j++) prev.push(j);
-  for (let i = 1; i <= la; i++) {
-    const cur = [i];
-    let best = i;
-    for (let j = 1; j <= lb; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
-      cur.push(v);
-      if (v < best) best = v;
-    }
-    if (best > max) return max + 1;
-    prev2 = prev; prev = cur;
-  }
-  return prev[lb];
-}
-function typoFix(w) {
-  if (w.length < 5 || vocabHasPrefix(w)) return null;
-  const max = w.length >= 9 ? 2 : 1;
-  const v = getVocab();
-  let best = [];
-  let bestD = max + 1;
-  VOCAB_SORTED.forEach(c => {
-    if (Math.abs(c.length - w.length) > max) return;
-    const d = editDist(w, c, max);
-    if (d > max) return;
-    if (d < bestD) { bestD = d; best = [c]; } else if (d === bestD) best.push(c);
-  });
-  if (!best.length) return null;
-  best.sort((x, y) => v.get(y) - v.get(x));
-  return best.slice(0, 2);
-}
-
-// ---- Note affichée sous la barre de recherche ----
-let lastNoteKey = null;
-function setSearchNote(corr, syn) {
-  const key = JSON.stringify([corr, syn]);
-  if (key === lastNoteKey) return;
-  lastNoteKey = key;
-  const inp = document.querySelector('.search-bar input');
-  if (!inp) return;
-  const bar = inp.closest('.search-bar');
-  let el = document.getElementById('search-note');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'search-note';
-    el.className = 'search-note';
-    bar.parentNode.insertBefore(el, bar.nextSibling);
-  }
-  const parts = [];
-  if (corr.length) parts.push('Faute de frappe corrigée : ' + corr.map(c => '« ' + c[0] + ' » → « ' + c[1] + ' »').join(', '));
-  if (syn.length) parts.push('Recherche élargie à : ' + syn.map(s => s[0] + ' (' + s[1].join(', ') + ')').join(' ; '));
-  el.textContent = parts.join(' — ');
-  el.style.display = parts.length ? 'block' : 'none';
-}
-
-function queryWords(q) {
-  q = q.replace(/[’‘`]/g, "'");
-  let rest = ' ' + q + ' ';
-  const toks = [], corr = [], syn = [];
-  PHRASE_KEYS.forEach(k => {
-    const re = new RegExp('(^|[^a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])');
-    if (re.test(rest)) {
-      rest = rest.replace(re, ' ');
-      toks.push([k].concat(SYN[k]));
-      syn.push([k, SYN[k]]);
-    }
-  });
-  const ws = rest.split(/[^a-z0-9]+/).filter(w => w.length >= 2);
-  let k = ws.filter(w => !STOP.has(w));
-  if (!k.length && !toks.length) k = ws;
-  k = [...new Set(k.map(w => (w.length > 4 && /[sx]$/.test(w)) ? w.slice(0, -1) : w))];
-  k.forEach(w => {
-    const alts = [w];
-    (SYN[w] || []).forEach(s => alts.push(s));
-    if (SYN[w]) syn.push([w, SYN[w]]);
-    const fix = typoFix(w);
-    if (fix) { fix.forEach(f => alts.push(f)); corr.push([w, fix[0]]); }
-    toks.push(alts);
-  });
-  setSearchNote(corr, syn);
-  return toks.map(a => a.join('|'));
-}
-function altTerms(ts) { return ts.flatMap(t => t.split('|')).filter(Boolean); }
-function atWordStart(nt, i) { return i === 0 || !/[a-z0-9]/.test(nt[i - 1]); }
-// Un terme n'est retenu qu'en début de mot : « formation » trouve « formations » mais pas « information ».
-function hasTerm(nt, t) {
-  const alts = t.indexOf('|') === -1 ? [t] : t.split('|');
-  for (const a of alts) {
-    let i = 0;
-    while ((i = nt.indexOf(a, i)) !== -1) {
-      // sigles courts (cet, cse, rtt...) : mot entier seulement, pour ne pas trouver « cette »
-      const endOk = a.length > 3 || !/[a-z0-9]/.test(nt[i + a.length] || ' ');
-      if (atWordStart(nt, i) && endOk) return true;
-      i += 1;
-    }
-  }
-  return false;
-}
-function hasAlt(t, w) { return w.split('|').some(x => t.includes(x)); }
-// Passages contenant le mot tel que tapé en premier.
-function litFirst(arr, get, q) {
-  const lit = [], oth = [];
-  arr.forEach(p => (hasTerm(get(p), q) ? lit : oth).push(p));
-  return lit.concat(oth);
-}
-
-// ---- Mots clés cliquables (relevés dans les accords, présents dans au moins 2 documents) ----
-const KEYWORDS = ['congés', 'maternité', 'heures supplémentaires', 'astreinte', 'travail de nuit', 'temps partiel',
-  'télétravail', 'compte épargne temps', 'forfait jours', 'prime', 'indemnité', 'ancienneté', 'préavis', 'retraite',
-  'mutuelle', 'prévoyance', 'arrêt maladie', 'décès', 'handicap', 'formation', 'intéressement', 'épargne salariale',
-  'don de jours', 'congé humanitaire', 'égalité professionnelle', 'déconnexion', 'chèques syndicaux',
-  'vote électronique', 'mobilité durable', 'jours fériés', 'dimanche', 'rémunération', 'CDD', 'licenciement',
-  'transport', 'entretien professionnel', 'indemnité de départ', 'reprise d\'ancienneté', 'frais de santé',
-  'harcèlement', 'apprentissage', 'validation des acquis'];
-const KW_TOP = 14;
-function initKeywords() {
-  const inp = document.querySelector('.search-bar input');
-  if (!inp || document.getElementById('kw-list')) return;
-  const dl = document.createElement('datalist');
-  dl.id = 'kw-list';
-  KEYWORDS.slice().sort((a, b) => a.localeCompare(b, 'fr')).forEach(k => { const o = document.createElement('option'); o.value = k; dl.appendChild(o); });
-  document.body.appendChild(dl);
-  inp.setAttribute('list', 'kw-list');
-  inp.setAttribute('autocomplete', 'off');
-  inp.addEventListener('input', () => { if (!inp.value.trim()) setSearchNote([], []); });
-}
-
-// ---- Classement par pertinence (pondération des mots rares, proximité, couverture) ----
-function ccnN(p) { return p._n || (p._n = norm(p.text)); }
-function firstPos(nt, t) {
-  const alts = t.indexOf('|') === -1 ? [t] : t.split('|');
-  let best = -1;
-  for (const a of alts) {
-    let i = 0;
-    while ((i = nt.indexOf(a, i)) !== -1) {
-      const endOk = a.length > 3 || !/[a-z0-9]/.test(nt[i + a.length] || ' ');
-      if (atWordStart(nt, i) && endOk) { if (best === -1 || i < best) best = i; break; }
-      i += 1;
-    }
-  }
-  return best;
-}
-// Renvoie {matches, mode, idf, words} : passages triés par score décroissant (p._s).
-// mode « exact » : au moins un passage contient tous les mots ; « any » : sinon.
-function rankSearch(pool, getN, words, q) {
-  const nts = pool.map(getN);
-  const N = nts.length || 1;
-  const pos = nts.map(t => words.map(w => firstPos(t, w)));
-  const df = words.map((w, j) => pos.reduce((c, r) => c + (r[j] >= 0 ? 1 : 0), 0));
-  const eff = words.map((w, j) => j).filter(j => df[j] > 0);   // mots absents du corpus ignorés
-  const idf = words.map((w, j) => Math.log(1 + (N - df[j] + 0.5) / (df[j] + 0.5)));
-  const out = { matches: [], mode: 'any', idf: idf, words: words };
-  if (!eff.length) return out;
-  const n = eff.length;
-  const minK = n >= 2 ? Math.ceil(n / 2) : 1;
-  const avg = nts.reduce((a, t) => a + t.length, 0) / N || 1;
-  const phrase = q && q.indexOf(' ') !== -1 ? q : null;
-  const scored = [];
-  let bestK = 0;
-  nts.forEach((t, i) => {
-    let s = 0, k = 0, lo = Infinity, hi = -1;
-    eff.forEach(j => { const at = pos[i][j]; if (at >= 0) { s += idf[j]; k++; if (at < lo) lo = at; if (at > hi) hi = at; } });
-    if (!k) return;
-    if (k > bestK) bestK = k;
-    const cov = Math.pow(k / n, 1.5);
-    const span = hi - lo;
-    const prox = k >= 2 ? (span <= 100 ? 1.6 : span <= 250 ? 1.3 : 1) : 1;
-    const len = Math.min(Math.max(t.length / avg, 0.3), 3);
-    const lnorm = 1 / (0.6 + 0.4 * len);
-    const ph = phrase && hasTerm(t, phrase) ? 2 : 1;
-    scored.push([i, k, s * cov * prox * lnorm * ph]);
-  });
-  let kept = scored.filter(x => x[1] >= minK);
-  if (kept.length < 3 && n >= 3) kept = scored.filter(x => x[1] >= Math.max(1, Math.ceil(n / 3)));
-  if (!kept.length) kept = scored;
-  kept.sort((a, b) => b[2] - a[2]);
-  out.matches = kept.map(x => { const p = pool[x[0]]; p._s = x[2]; return p; });
-  out.mode = bestK === n ? 'exact' : 'any';
-  return out;
-}
-// Classe les documents : meilleurs passages + mots de la requête présents dans le titre.
-function rankGroups(groups, R, titleOf) {
-  const score = id => {
-    const ss = groups[id].map(p => p._s).sort((a, b) => b - a);
-    let s = (ss[0] || 0) + 0.3 * (ss[1] || 0) + 0.15 * (ss[2] || 0);
-    const nt = norm(titleOf(id));
-    // un seul mot : tous les passages se valent, on classe sur l'étendue du sujet dans le document
-    // (nombre de passages, effet saturé) ; le titre ne sert qu'à départager.
-    const single = R.words.length === 1;
-    if (single) s += 0.5 * (ss[0] || 0) * Math.log(1 + ss.length);
-    R.words.forEach((w, j) => { if (firstPos(nt, w) >= 0) s += (single ? 0.8 : 1.5) * R.idf[j]; });
-    return s;
-  };
-  const sc = {};
-  Object.keys(groups).forEach(id => { sc[id] = score(id); });
-  return Object.keys(groups).sort((a, b) => sc[b] - sc[a]);
-}
-
-      initKeywords();
-    </script>
-    <div class="hero-spacer" aria-hidden="true"></div>
+  <div class="encadre">
+    <h2>Vous êtes adhérent FO</h2>
+    <p>Retrouvez tous les accords, résumés et dépliants avec vos identifiants.</p>
+    <a class="bouton" href="accueil.html">Accès adhérents</a>
   </div>
-  <div class="hero-cards">
-    <a class="card hero-card" href="accords.html">
-      <h3>Accords</h3>
-      <p>Les textes signés : CCN, accords locaux, NAO, élections, DUE — au format PDF.</p>
-      <span class="link">Consulter →</span>
-    </a>
-    <a class="card hero-card" href="resumes.html">
-      <h3>Résumés</h3>
-      <p>L'essentiel de chaque accord, en langage clair, rédigé par vos élus FO.</p>
-      <span class="link">Consulter →</span>
-    </a>
-    <a class="card hero-card" href="depliants.html">
-      <h3>Dépliants</h3>
-      <p>Le format triptyque, prêt à imprimer ou à consulter en ligne.</p>
-      <span class="link">Consulter →</span>
-    </a>
+
+  <div class="encadre">
+    <h2>Vous n'êtes pas adhérent et ce site vous serait utile ?</h2>
+    <p>Cette décision ne vous ferme pas la porte. Si vous avez besoin d'un accord, d'un résumé ou d'un dépliant, ou si vous souhaitez accéder au site, écrivez-nous : nous étudions chaque demande et nous vous répondons.</p>
+    <a class="bouton" href="mailto:fo.nantes@ico.unicancer.fr?subject=Demande%20d%27acc%C3%A8s%20au%20site%20foico.fr">Demander un accès</a>
   </div>
-</section>
 
-<section class="situation" id="situation">
-  <div class="situation-box">
-    <div class="situation-grid">
-      <div class="situation-text">
-        <h2>Décrivez votre situation</h2>
-        <p>Cadre au forfait jours, non-cadre à temps partiel... choisissez ce
-        qui vous concerne. Pour votre métier, tapez « je suis IDE » dans la barre de recherche.</p>
-        <p class="note">Un critère sans résultat ne veut pas dire qu'aucun accord ne s'applique à vous.
-        Voir aussi les <a href="accords.html">accords</a>.</p>
-      </div>
-      <form class="situation-form" id="situation-form">
-        <label class="select-field">
-          <span class="select-label">Statut</span>
-          <select name="statut" class="real-select">
-            <option value="">Tous</option>
-            <option value="non-cadre">Non-cadre</option>
-            <option value="cadre">Cadre</option>
-            <option value="praticien">Cadre praticien</option>
-          </select>
-        </label>
-        <label class="select-field" id="field-modalite_horaire">
-          <span class="select-label">Modalité horaire</span>
-          <select name="modalite_horaire" class="real-select">
-            <option value="">Tous</option>
-            <option value="forfait-jours">Forfait jours</option>
-            <option value="forfait-heures">Forfait heures</option>
-          </select>
-        </label>
-        <label class="select-field">
-          <span class="select-label">Temps de travail</span>
-          <select name="temps_travail" class="real-select">
-            <option value="">Tous</option>
-            <option value="temps-plein">Temps plein</option>
-            <option value="temps-partiel">Temps partiel</option>
-          </select>
-        </label>
-        <label class="select-field" id="field-travail_nuit">
-          <span class="select-label">Travail de nuit</span>
-          <select name="travail_nuit" class="real-select">
-            <option value="">Non</option>
-            <option value="nuit">Oui</option>
-          </select>
-        </label>
-        <label class="select-field" id="field-travail_poste">
-          <span class="select-label">Poste</span>
-          <select name="travail_poste" class="real-select">
-            <option value="">Tous</option>
-            <option value="poste">Posté</option>
-            <option value="non-poste">Non posté</option>
-          </select>
-        </label>
-        <label class="select-field">
-          <span class="select-label">Situation de handicap</span>
-          <select name="handicap" class="real-select">
-            <option value="">Non</option>
-            <option value="rqth">Oui</option>
-          </select>
-        </label>
-        <label class="select-field">
-          <span class="select-label">Situation familiale</span>
-          <select name="situation_familiale" class="real-select">
-            <option value="">Tous</option>
-            <option value="grossesse">Grossesse / maternité</option>
-            <option value="enfant">Enfant malade ou handicapé</option>
-            <option value="proche-aidant">Proche aidant</option>
-            <option value="parentalite">Parentalité (naissance, adoption, congé parental)</option>
-          </select>
-        </label>
-        <button type="submit" class="situation-btn">Voir les accords qui s'appliquent</button>
-        <p class="note situation-empty-note" id="situation-empty-note" style="display:none;">Choisissez au moins un critère.</p>
-      </form>
-    </div>
-  </div>
-</section>
+  <p>Pour toute question sur vos droits, vos représentants FO restent à votre écoute :<br>
+  <a href="mailto:fo.nantes@ico.unicancer.fr">fo.nantes@ico.unicancer.fr</a></p>
+</main>
 
-<script>
-const situationForm = document.getElementById('situation-form');
-
-const statutSelect = situationForm.querySelector('select[name="statut"]');
-const modaliteField = document.getElementById('field-modalite_horaire');
-const modaliteSelect = modaliteField.querySelector('select[name="modalite_horaire"]');
-const posteField = document.getElementById('field-travail_poste');
-const posteSelect = posteField.querySelector('select[name="travail_poste"]');
-const nuitField = document.getElementById('field-travail_nuit');
-const nuitSelect = nuitField.querySelector('select[name="travail_nuit"]');
-
-function toggleModaliteField() {
-  const isCadreOuPraticien = statutSelect.value === 'cadre' || statutSelect.value === 'praticien';
-  modaliteField.style.display = isCadreOuPraticien ? '' : 'none';
-  if (!isCadreOuPraticien) { modaliteSelect.value = ''; }
-  posteField.style.display = isCadreOuPraticien ? 'none' : '';
-  if (isCadreOuPraticien) { posteSelect.value = ''; }
-  nuitField.style.display = isCadreOuPraticien ? 'none' : '';
-  if (isCadreOuPraticien) { nuitSelect.value = ''; }
-}
-statutSelect.addEventListener('change', toggleModaliteField);
-toggleModaliteField();
-
-situationForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const fd = new FormData(situationForm);
-  const params = new URLSearchParams();
-  for (const [k, v] of fd.entries()) { if (v) params.set(k, v); }
-  const emptyNote = document.getElementById('situation-empty-note');
-  if ([...params.keys()].length === 0) {
-    emptyNote.style.display = '';
-    return;
-  }
-  emptyNote.style.display = 'none';
-  // Les résultats s'affichent sur une page dédiée, avec le même formulaire, pour
-  // permettre de relancer la recherche avec d'autres critères sans revenir ici.
-  location.href = 'situation.html?' + params.toString();
-});
-</script>
-
-<footer class="site-footer">
-  <div class="footer-left">
-    <img src="assets/logo.png" alt="Logo FO ICO" class="footer-logo">
-    <span>FO ICO — Base documentaire</span>
-  </div>
-  <div class="footer-links">
-    <a href="mentions-legales.html">Mentions légales</a>
-    <a href="liens-foico.html">Liens du site</a>
-  </div>
-  <div class="footer-slogan"><span class="red">FO</span>, vos droits notre priorité</div>
+<footer>
+  <strong>foico.fr</strong><br>
+  <span class="slogan">Vos droits, notre priorité.</span><br>
+  Organisation syndicale FO de l'Institut de Cancérologie de l'Ouest<br>
+  Boulevard Jacques Monod, 44800 Saint-Herblain
 </footer>
+
 <script data-goatcounter="https://foico.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<p class="maj-site">Site mis à jour le 23/11/2026 à 17:13</p>
 </body>
 </html>
